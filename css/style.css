@@ -1,8 +1,7 @@
 :root {
     --bg: #0d0820;
     --s: #17102e;
-    --section: #17102e;
-    --card: #120c27;
+    --card: #17102e;
     --s2: #281d4d;
     --ln: #3a2b61;
     --tx: #f1ecfb;
@@ -17,7 +16,6 @@
 [data-theme=light] {
     --bg: #f7f4fd;
     --s: #fff;
-    --section: #fff;
     --card: #fff;
     --s2: #efe9fb;
     --ln: #ddd3ee;
@@ -73,7 +71,7 @@ textarea:focus-visible {
     padding: 0 24px
 }
 
-main > .wrap + .wrap {
+main>.wrap+.wrap {
     padding-top: 72px
 }
 
@@ -83,16 +81,25 @@ p {
 }
 
 section {
-    padding: 48px;
-    margin: 88px 0 0;
-    background: var(--section);
-    border: 1px solid var(--ln);
-    border-radius: 20px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, .14)
+    position: relative;
+    isolation: isolate;
+    padding: 48px 0;
+    margin: 120px 0 0;
 }
 
 section:first-child {
     margin-top: 0
+}
+
+section:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 72px;
+    height: 2px;
+    background: var(--grad);
+    border-radius: 999px
 }
 
 .kicker {
@@ -230,7 +237,7 @@ h2 {
 }
 
 .btn:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
     border-color: var(--c)
 }
 
@@ -387,10 +394,11 @@ h1 {
 .soc a[href*="leetcode"] {
     display: none
 }
+
 .soc a:hover {
     color: var(--c);
     border-color: var(--c);
-    transform: translateY(-2px)
+    transform: translateY(-3px)
 }
 
 .ph {
@@ -431,7 +439,12 @@ h1 {
     padding: 22px;
     background: var(--s);
     border: 1px solid var(--ln);
-    border-radius: 16px
+    border-radius: 16px;
+    transition: transform .2s, border-color .2s
+}
+
+.stats div:hover {
+    transform: translateY(-5px)
 }
 
 .stats b {
@@ -456,7 +469,7 @@ h1 {
 
 .card {
     background: var(--card);
-    border: 1px solid var(--ln);
+    border: 1px solid color-mix(in srgb, var(--ln) 70%, transparent);
     border-radius: 16px;
     padding: 24px;
     transition: transform .2s, border-color .2s
@@ -469,7 +482,10 @@ a.card {
 }
 
 .card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-5px)
+}
+
+.project-card:hover {
     border-color: var(--v)
 }
 
@@ -520,6 +536,7 @@ a.card {
     grid-template-columns: 90px 1fr auto;
     gap: 16px;
     align-items: center;
+    min-height: 83px;
     padding: 18px 22px;
     border: 1px solid var(--ln);
     border-radius: 14px;
@@ -530,7 +547,8 @@ a.card {
 }
 
 .profile-platform {
-    font-weight: 600
+    font-weight: 600;
+    white-space: nowrap
 }
 
 .profile-rating {
@@ -547,7 +565,7 @@ a.card {
 .profile-link:hover {
     color: var(--c);
     border-color: var(--v);
-    transform: translateY(-2px)
+    transform: translateY(-3px)
 }
 
 .row {
@@ -555,6 +573,7 @@ a.card {
     grid-template-columns: 90px 1fr auto;
     gap: 16px;
     align-items: center;
+    min-height: 83px;
     padding: 18px 22px;
     background: var(--s);
     border: 1px solid var(--ln);
@@ -569,7 +588,7 @@ a.card {
 
 .achievement-link:hover {
     border-color: var(--v);
-    transform: translateY(-2px)
+    transform: translateY(-3px)
 }
 
 .row time {
@@ -599,37 +618,18 @@ a.card {
 
 .sk .card {
     display: grid;
-    grid-template-columns: minmax(140px, 190px) 1fr;
-    gap: 40px;
-    align-items: center;
-    min-height: 110px;
-    padding: 24px 0;
-    background: none;
-    border: 0;
-    border-bottom: 1px solid var(--ln);
-    border-radius: 0;
-    box-shadow: none;
-    transform: none;
-    transition: none
+    gap: 16px;
+    min-height: 0;
+    padding: 22px;
+    background: var(--card);
+    border: 1px solid color-mix(in srgb, var(--ln) 70%, transparent);
+    border-radius: 16px;
+    box-shadow: none
 }
 
-.sk .card > h3,
-.sk .card > .chips {
+.sk .card>h3,
+.sk .card>.chips {
     align-self: center
-}
-
-.sk .card:last-child {
-    border-bottom: 0
-}
-
-.sk .card:hover {
-    transform: none;
-    border-color: transparent;
-    border-bottom-color: var(--ln)
-}
-
-.sk .chips li:hover {
-    border-color: var(--ln)
 }
 
 .sk .chips {
@@ -638,19 +638,13 @@ a.card {
     margin-top: 0
 }
 
-#skills.rv {
-    opacity: 1;
-    transform: none;
-    transition: none
-}
-
-.sk,
 .cert {
     grid-template-columns: 1fr !important
 }
 
 .sk {
-    gap: 0
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px
 }
 
 .chips {
@@ -673,10 +667,6 @@ a.card {
     font-size: .95rem
 }
 
-.chips li:hover {
-    border-color: var(--c)
-}
-
 .tag {
     display: inline-block;
     padding: 3px 12px;
@@ -692,14 +682,6 @@ a.card {
     display: grid;
     grid-template-columns: 1.3fr 1fr;
     gap: 28px
-}
-
-#about .two > div:last-child {
-    margin-top: -60px
-}
-
-#contact form {
-    margin-top: -60px
 }
 
 .two .card+.card {
@@ -759,7 +741,7 @@ a.card {
 }
 
 .cert button:hover {
-    transform: translateY(-4px);
+    transform: translateY(-5px);
     border-color: var(--v)
 }
 
@@ -807,8 +789,9 @@ a.card {
     color: var(--tx)
 }
 
-form {
+#contact form {
     display: grid;
+    margin-top: -52px;
     gap: 14px
 }
 
@@ -865,7 +848,7 @@ footer {
 
 .back-to-top:hover {
     color: var(--c);
-    transform: translateY(-2px)
+    transform: translateY(-3px)
 }
 
 dialog {
@@ -915,20 +898,12 @@ dialog button {
         grid-template-columns: 1fr
     }
 
-    #about .two > div:last-child {
-        margin-top: 0
-    }
-
-    #contact form {
-        margin-top: 0
-    }
-
     section {
-        padding: 30px 22px;
-        margin-top: 48px
+        padding: 36px 0;
+        margin-top: 72px
     }
 
-    main > .wrap + .wrap {
+    main>.wrap+.wrap {
         padding-top: 40px
     }
 
@@ -943,10 +918,11 @@ dialog button {
     }
 
     .sk .card {
-        grid-template-columns: 1fr;
-        gap: 14px;
-        min-height: 0;
-        padding: 20px 0
+        gap: 14px
+    }
+
+    .sk {
+        grid-template-columns: 1fr
     }
 
     .footer-in {
@@ -969,6 +945,10 @@ dialog button {
 
     .profile-rank {
         text-align: left
+    }
+
+    #contact form {
+        margin-top: 0
     }
 
     .rk {
